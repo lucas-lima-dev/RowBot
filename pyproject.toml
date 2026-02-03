@@ -1,0 +1,9 @@
+[project]
+name = "rowbot"
+version = "0.1.0"
+description = "An intelligent agent for analyzing data using LangChain and OpenAI"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=0.1.0",
+    "openai>=1.0.0",
+]
