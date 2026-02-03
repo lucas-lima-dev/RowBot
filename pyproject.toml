@@ -5,5 +5,6 @@ description = "An intelligent agent for analyzing data using LangChain and OpenA
 requires-python = ">=3.10"
 dependencies = [
     "langchain>=0.1.0",
+    "langchain-openai>=0.1.0",
     "openai>=1.0.0",
 ]
