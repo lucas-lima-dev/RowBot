@@ -3,9 +3,7 @@ RowBot - An intelligent agent for analyzing data using LangChain and OpenAI
 """
 
 import os
-from langchain.agents import AgentType, initialize_agent
-from langchain.llms import OpenAI
-from langchain.tools import Tool
+from langchain_openai import ChatOpenAI
 
 
 def main():
