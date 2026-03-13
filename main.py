@@ -1,27 +1,26 @@
-"""
-RowBot - An intelligent agent for analyzing data using LangChain and OpenAI
-"""
+"""RowBot — entry point for the conversational data analysis agent."""
 
-import os
-from langchain_openai import ChatOpenAI
+from app.voice import TalkingLLM
+from core.config import get_openai_api_key, load_environment
 
 
-def main():
-    """Main entry point for RowBot"""
-    print("🤖 RowBot - Data Analysis Agent")
-    print("=" * 40)
-    
-    # Check for OpenAI API key
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        print("⚠️  Warning: OPENAI_API_KEY environment variable not set")
-        print("Please set your OpenAI API key:")
-        print("  export OPENAI_API_KEY='your-api-key-here'")
+def main() -> None:
+    """
+    Start RowBot.
+
+    Loads environment variables, validates the OpenAI API key, then launches
+    the voice-enabled data analysis interface.
+    """
+    load_environment()
+
+    try:
+        get_openai_api_key()
+    except EnvironmentError as error:
+        print(f"Configuration error: {error}")
         return
-    
-    print("✅ OpenAI API key found")
-    print("\nRowBot is ready to analyze data!")
-    # TODO: Implement data analysis agent logic
+
+    bot = TalkingLLM()
+    bot.run()
 
 
 if __name__ == "__main__":

@@ -1,42 +1,44 @@
 # RowBot
 
-An intelligent agent for analyzing data using LangChain and OpenAI.
+A voice-enabled conversational data analysis agent powered by LangChain and OpenAI.
 
 ## Overview
 
-RowBot is a Python-based data analysis agent that leverages the power of LangChain and OpenAI to provide intelligent insights and analysis on various data sources. The agent can process, understand, and generate meaningful reports from structured and unstructured data.
+RowBot lets you query a CSV dataset using your voice. Speak a question, and RowBot transcribes it with Whisper, runs it through a LangChain pandas agent, and reads the answer back to you using OpenAI TTS — all triggered by a single hotkey.
 
 ## Features
 
-- 🤖 Intelligent data analysis using AI
-- 🔗 LangChain integration for advanced agent capabilities
-- 🧠 OpenAI-powered natural language processing
-- 📊 Support for multiple data formats
-- 🔍 Automated data insights generation
+- Voice input via OpenAI Whisper (speech-to-text)
+- Natural language data analysis using a LangChain pandas DataFrame agent
+- Voice output via OpenAI TTS (text-to-speech)
+- Push-to-talk interface triggered by the `<cmd>` key
+- Modular architecture — each concern is isolated in its own module
 
 ## Requirements
 
 - Python >= 3.10
 - OpenAI API key
-- LangChain
-- OpenAI Python SDK
+- `uv` package manager
 
 ## Installation
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/lucas-lima-dev/RowBot.git
 cd RowBot
 ```
 
-2. Install dependencies using `uv`:
+2. Install dependencies:
+
 ```bash
 uv sync
 ```
 
-3. Set up your OpenAI API key:
+3. Create a `.env` file with your OpenAI API key:
+
 ```bash
-export OPENAI_API_KEY="your-api-key-here"
+echo "OPENAI_API_KEY=your-api-key-here" > .env
 ```
 
 ## Usage
@@ -45,18 +47,30 @@ export OPENAI_API_KEY="your-api-key-here"
 uv run python main.py
 ```
 
+Press `<cmd>` to start recording. Press `<cmd>` again to stop — RowBot will transcribe your question, query the dataset, and speak the answer.
+
 ## Project Structure
 
 ```
 RowBot/
-├── main.py           # Main application entry point
-├── pyproject.toml    # Project configuration and dependencies
-└── README.md         # This file
+├── main.py                  # Entry point
+├── pyproject.toml           # Dependencies and project metadata
+├── df_rent.csv              # Sample rental dataset
+└── rowbot/
+    ├── __init__.py          # Package version
+    ├── config.py            # Environment loading and API key validation
+    ├── agent.py             # DataFrame agent creation and querying
+    ├── hotkey.py            # Global hotkey listener
+    ├── voice.py             # TalkingLLM orchestrator
+    └── audio/
+        ├── recorder.py      # Microphone capture and WAV saving
+        ├── transcriber.py   # Whisper speech-to-text
+        └── synthesizer.py   # OpenAI TTS and audio playback
 ```
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome. Please open a pull request with a clear description of your changes.
 
 ## License
 
@@ -64,4 +78,4 @@ This project is open source and available under the MIT License.
 
 ## Author
 
-Created by [Lucas Lima](https://github.com/lucas-lima-dev)
+[Lucas Lima](https://github.com/lucas-lima-dev)

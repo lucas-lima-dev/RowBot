@@ -5,6 +5,15 @@ description = "An intelligent agent for analyzing data using LangChain and OpenA
 requires-python = ">=3.10"
 dependencies = [
     "langchain>=0.1.0",
+    "langchain-experimental>=0.4.1",
     "langchain-openai>=0.1.0",
+    "numpy>=2.2.6",
     "openai>=1.0.0",
+    "openai-whisper>=20250625",
+    "pandas>=2.3.3",
+    "pynput>=1.8.1",
+    "python-dotenv>=1.2.1",
+    "sounddevice>=0.5.5",
+    "soundfile>=0.13.1",
+    "tabulate>=0.10.0",
 ]
